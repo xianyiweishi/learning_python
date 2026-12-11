@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: pylearn-mysql
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MYSQL_DATABASE: pylearn_db
+      MYSQL_USER: pylearn_user
+    ports:
+      - "3323:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  app:
+    build: .
+    container_name: pylearn-app
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: pylearn_db
+      DB_USER: pylearn_user
+
+volumes:
+  mysql_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.0.0/16
