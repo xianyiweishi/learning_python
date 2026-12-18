@@ -1,0 +1,9 @@
+[
+  {"category": "os", "topic": "パス", "level": 1, "qtype": "output", "question": "import os\nprint(os.path.join('a', 'b', 'c.txt'))", "answer": "a/b/c.txt", "explanation": "OS に合った区切り文字で連結する (Linux は /)。"},
+  {"category": "os", "topic": "パス", "level": 1, "qtype": "output", "question": "import os\nprint(os.path.splitext('report.final.pdf'))", "answer": "('report.final', '.pdf')", "explanation": "最後の . で (本体, 拡張子) のタプルに分ける。"},
+  {"category": "os", "topic": "パス", "level": 2, "qtype": "output", "question": "import os\nprint(os.path.basename('/x/y/z.py'), os.path.dirname('/x/y/z.py'))", "answer": "z.py /x/y", "explanation": "basename はファイル名部分、dirname はディレクトリ部分。"},
+  {"category": "os", "topic": "環境変数", "level": 1, "qtype": "output", "question": "import os\nprint(os.environ.get('NO_SUCH_VAR_XYZ', 'none'))", "answer": "none", "explanation": "get は未設定なら既定値を返す。"},
+  {"category": "os", "topic": "環境変数", "level": 2, "qtype": "term", "question": "os.environ['X'] と os.environ.get('X') の違いは？", "answer": "未設定のとき ['X'] は KeyError、get は None（既定値）を返す", "explanation": ""},
+  {"category": "os", "topic": "ファイル操作", "level": 1, "qtype": "fill", "question": "import os\n# ディレクトリ内のファイル名一覧を得る\nprint(os.____('.') is not None)", "answer": "listdir", "explanation": "名前だけのリストを返す。詳細も欲しいなら os.scandir。"},
+  {"category": "os", "topic": "ファイル操作", "level": 3, "qtype": "term", "question": "os.walk(top) が 1 回ごとに返すものは？", "answer": "(ディレクトリのパス, サブディレクトリ名のリスト, ファイル名のリスト) のタプル", "explanation": "top 以下を再帰的にたどるジェネレータ。"}
+]

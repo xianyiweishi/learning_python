@@ -1,0 +1,7 @@
+[
+  {"category": "basic", "topic": "演算子", "level": 1, "qtype": "output", "question": "print(7 // 2, 7 % 2)", "answer": "3 1", "explanation": "// は切り捨て除算、% は余り。"},
+  {"category": "basic", "topic": "文字列", "level": 1, "qtype": "output", "question": "s = 'python'\nprint(s[1:4])", "answer": "yth", "explanation": "スライス [1:4] は位置 1〜3 (4 は含まない)。"},
+  {"category": "basic", "topic": "内包表記", "level": 1, "qtype": "fill", "question": "# 0〜4 の 2 乗のリストを作る\nsq = [x ** 2 ____ x in range(5)]", "answer": "for", "explanation": "リスト内包表記: [式 for 変数 in イテラブル]。"},
+  {"category": "basic", "topic": "辞書", "level": 2, "qtype": "output", "question": "d = {'a': 1}\nprint(d.get('b', 0))", "answer": "0", "explanation": "dict.get(キー, 既定値) はキーがなければ既定値を返す (KeyError にならない)。"},
+  {"category": "basic", "topic": "関数", "level": 2, "qtype": "term", "question": "関数定義の *args は何を受け取る？", "answer": "任意個の位置引数（タプル）", "explanation": "*args は余った位置引数をタプルで、**kwargs は余ったキーワード引数を辞書で受け取る。"}
+]

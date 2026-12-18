@@ -1,0 +1,9 @@
+[
+  {"category": "collections", "topic": "Counter", "level": 1, "qtype": "output", "question": "from collections import Counter\nprint(Counter('banana')['a'])", "answer": "3", "explanation": "Counter は要素ごとの出現回数を数える辞書。"},
+  {"category": "collections", "topic": "Counter", "level": 2, "qtype": "output", "question": "from collections import Counter\nprint(Counter('banana').most_common(1))", "answer": "[('a', 3)]", "explanation": "most_common(n) は多い順に (要素, 回数) を n 個返す。"},
+  {"category": "collections", "topic": "defaultdict", "level": 2, "qtype": "output", "question": "from collections import defaultdict\nd = defaultdict(list)\nd['x'].append(1)\nd['x'].append(2)\nprint(d['x'], len(d['y']))", "answer": "[1, 2] 0", "explanation": "存在しないキーを参照すると list() で空リストが作られる。"},
+  {"category": "collections", "topic": "defaultdict", "level": 2, "qtype": "term", "question": "defaultdict(int) を使う利点は？", "answer": "存在しないキーを参照すると 0 が入るので、数えるときにキーの有無を確認しなくてよい", "explanation": "d[k] += 1 がそのまま書ける。"},
+  {"category": "collections", "topic": "deque", "level": 2, "qtype": "output", "question": "from collections import deque\nq = deque([1, 2, 3])\nq.appendleft(0)\nq.pop()\nprint(list(q))", "answer": "[0, 1, 2]", "explanation": "deque は両端の追加・削除が速い。pop は右端、popleft は左端を取り出す。"},
+  {"category": "collections", "topic": "deque", "level": 3, "qtype": "output", "question": "from collections import deque\nq = deque(maxlen=3)\nfor i in range(5):\n    q.append(i)\nprint(list(q))", "answer": "[2, 3, 4]", "explanation": "maxlen を超えると反対側から押し出される (直近 n 件の保持に便利)。"},
+  {"category": "collections", "topic": "namedtuple", "level": 2, "qtype": "output", "question": "from collections import namedtuple\nP = namedtuple('P', 'x y')\np = P(3, 4)\nprint(p.x + p.y, p[0])", "answer": "7 3", "explanation": "名前でも位置でもアクセスできるタプル。"}
+]

@@ -3,3 +3,5 @@ mysqlclient==2.2.*
 numpy
 pandas
 tensorflow-cpu
+matplotlib
+scikit-learn

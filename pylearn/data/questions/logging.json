@@ -1,0 +1,8 @@
+[
+  {"category": "logging", "topic": "レベル", "level": 1, "qtype": "term", "question": "ログレベルを低い順に 5 つ挙げると？", "answer": "DEBUG, INFO, WARNING, ERROR, CRITICAL", "explanation": ""},
+  {"category": "logging", "topic": "レベル", "level": 1, "qtype": "term", "question": "何も設定しないとき、出力されるのはどのレベル以上？", "answer": "WARNING 以上", "explanation": "DEBUG と INFO は出ない。"},
+  {"category": "logging", "topic": "設定", "level": 2, "qtype": "fill", "question": "import logging\nlogging.____(level=logging.INFO)", "answer": "basicConfig", "explanation": "ルートロガーの簡易設定。最初に 1 回だけ効く (やり直すなら force=True)。"},
+  {"category": "logging", "topic": "設定", "level": 2, "qtype": "output", "question": "import logging, sys\nlogging.basicConfig(stream=sys.stdout, level=logging.INFO, format='%(levelname)s:%(message)s', force=True)\nlogging.debug('a')\nlogging.info('b')", "answer": "INFO:b", "explanation": "INFO 以上なので debug は出ない。"},
+  {"category": "logging", "topic": "ロガー", "level": 2, "qtype": "term", "question": "logging.getLogger(__name__) を使う理由は？", "answer": "モジュールごとのロガーになり、どこから出たログか分かり、個別にレベルを設定できる", "explanation": ""},
+  {"category": "logging", "topic": "ロガー", "level": 3, "qtype": "output", "question": "import logging, sys\nlog = logging.getLogger('app')\nlog.propagate = False\nlog.setLevel(logging.WARNING)\nh = logging.StreamHandler(sys.stdout)\nh.setFormatter(logging.Formatter('%(name)s %(message)s'))\nlog.addHandler(h)\nlog.info('x')\nlog.error('y')", "answer": "app y", "explanation": "ロガーのレベルが WARNING なので info は捨てられる。propagate=False で親 (ルート) に渡さない。"}
+]

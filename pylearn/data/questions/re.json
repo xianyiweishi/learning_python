@@ -1,0 +1,10 @@
+[
+  {"category": "re", "topic": "検索", "level": 1, "qtype": "output", "question": "import re\nm = re.search(r'\\d+', 'abc123def45')\nprint(m.group())", "answer": "123", "explanation": "search は最初に一致した 1 か所を返す。\\d は数字、+ は 1 回以上。"},
+  {"category": "re", "topic": "検索", "level": 1, "qtype": "output", "question": "import re\nprint(re.findall(r'\\d+', 'a1b22c333'))", "answer": "['1', '22', '333']", "explanation": "findall は一致したすべてを文字列のリストで返す。"},
+  {"category": "re", "topic": "検索", "level": 2, "qtype": "output", "question": "import re\nprint(re.match(r'b', 'abc'), re.search(r'b', 'abc') is not None)", "answer": "None True", "explanation": "match は先頭からしか調べない。途中を探すなら search。"},
+  {"category": "re", "topic": "グループ", "level": 2, "qtype": "output", "question": "import re\nm = re.match(r'(\\w+)@(\\w+)\\.com', 'taro@example.com')\nprint(m.group(2))", "answer": "example", "explanation": "( ) で囲んだ部分がグループ。group(0) は全体。"},
+  {"category": "re", "topic": "グループ", "level": 3, "qtype": "output", "question": "import re\nm = re.search(r'(?P<y>\\d{4})-(?P<m>\\d{2})', '2026-12-17')\nprint(m['m'])", "answer": "12", "explanation": "(?P<名前>...) で名前付きグループ。m['名前'] や m.group('名前') で取り出す。"},
+  {"category": "re", "topic": "置換・分割", "level": 2, "qtype": "output", "question": "import re\nprint(re.sub(r'\\s+', '-', 'a   b c'))", "answer": "a-b-c", "explanation": "sub は一致部分を置き換える。\\s は空白文字。"},
+  {"category": "re", "topic": "置換・分割", "level": 2, "qtype": "output", "question": "import re\nprint(re.split(r'[,;]\\s*', 'a, b;c'))", "answer": "['a', 'b', 'c']", "explanation": "[,;] は , か ; のどちらか 1 文字。"},
+  {"category": "re", "topic": "量指定子", "level": 3, "qtype": "output", "question": "import re\nprint(re.findall(r'<.+?>', '<a><b>'))", "answer": "['<a>', '<b>']", "explanation": "+? は最短一致 (非貪欲)。<.+> だと最長一致で ['<a><b>'] になる。"}
+]

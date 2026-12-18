@@ -1,0 +1,8 @@
+[
+  {"category": "random", "topic": "基本", "level": 1, "qtype": "fill", "question": "import random\nprint(random.____(['グー', 'チョキ', 'パー']) in ['グー', 'チョキ', 'パー'])  # 1 つ選ぶ", "answer": "choice", "explanation": "重複ありで複数なら choices(k=n)、重複なしなら sample。"},
+  {"category": "random", "topic": "基本", "level": 1, "qtype": "term", "question": "random.randint(1, 6) が返す範囲は？", "answer": "1 以上 6 以下（両端を含む）", "explanation": "range(1, 6) と違い、終わりの値も含む。randrange は含まない。"},
+  {"category": "random", "topic": "基本", "level": 2, "qtype": "output", "question": "import random\nprint(len(random.sample(range(10), 3)), len(set(random.sample(range(10), 10))))", "answer": "3 10", "explanation": "sample は重複なしで取り出す。"},
+  {"category": "random", "topic": "基本", "level": 2, "qtype": "term", "question": "random.shuffle(lst) の戻り値は？", "answer": "None（リストをその場で並べ替える）", "explanation": "x = random.shuffle(x) と書くと x が None になる。"},
+  {"category": "random", "topic": "再現性", "level": 2, "qtype": "output", "question": "import random\nrandom.seed(0)\na = random.random()\nrandom.seed(0)\nprint(a == random.random())", "answer": "True", "explanation": "seed を固定すると同じ乱数列が出る (テストや実験の再現に使う)。"},
+  {"category": "random", "topic": "再現性", "level": 3, "qtype": "term", "question": "パスワードやトークンの生成に random ではなく何を使う？", "answer": "secrets モジュール", "explanation": "random は予測可能なので、安全性が必要な用途には使わない。"}
+]

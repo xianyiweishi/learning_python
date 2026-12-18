@@ -1,0 +1,7 @@
+[
+  {"category": "numpy", "topic": "配列の形", "level": 1, "qtype": "output", "question": "import numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a.shape)", "answer": "(2, 3)", "explanation": "reshape(2, 3) で 2 行 3 列。shape は (行数, 列数) のタプル。"},
+  {"category": "numpy", "topic": "演算", "level": 1, "qtype": "output", "question": "import numpy as np\nprint(np.array([1, 2, 3]) * 2)", "answer": "[2 4 6]", "explanation": "numpy 配列の演算は要素ごと (リストの * 2 は連結になるのと違う)。"},
+  {"category": "numpy", "topic": "集計", "level": 2, "qtype": "output", "question": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.sum(axis=0))", "answer": "[4 6]", "explanation": "axis=0 は行方向に (縦に) 集計するので、列ごとの合計になる。"},
+  {"category": "numpy", "topic": "インデックス", "level": 2, "qtype": "fill", "question": "import numpy as np\na = np.array([5, 12, 8, 20])\n# 10 より大きい要素だけ取り出す\nprint(a[a ____ 10])", "answer": ">", "explanation": "ブールインデックス: 条件式で True/False の配列を作り、True の要素だけ取り出す。"},
+  {"category": "numpy", "topic": "ブロードキャスト", "level": 3, "qtype": "output", "question": "import numpy as np\na = np.array([[1], [2]])\nb = np.array([10, 20, 30])\nprint((a + b).shape)", "answer": "(2, 3)", "explanation": "ブロードキャスト: (2,1) と (3,) は (2,3) にそろえて計算される。"}
+]

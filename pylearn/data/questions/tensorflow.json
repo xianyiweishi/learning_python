@@ -1,0 +1,7 @@
+[
+  {"category": "tensorflow", "topic": "テンソル", "level": 1, "qtype": "output", "question": "import tensorflow as tf\nt = tf.constant([[1, 2], [3, 4]])\nprint(t.shape)", "answer": "(2, 2)", "explanation": "テンソルの shape は numpy と同じく (行, 列)。"},
+  {"category": "tensorflow", "topic": "モデル学習", "level": 1, "qtype": "term", "question": "Keras の model.fit() は何をする？", "answer": "訓練データでモデルを学習させる", "explanation": "compile() で損失関数・最適化手法を決め、fit() で学習、evaluate() で評価、predict() で予測。"},
+  {"category": "tensorflow", "topic": "テンソル", "level": 2, "qtype": "output", "question": "import tensorflow as tf\nprint(tf.reduce_sum(tf.constant([1, 2, 3])).numpy())", "answer": "6", "explanation": "reduce_sum は合計。.numpy() で Python から扱える値に変換する。"},
+  {"category": "tensorflow", "topic": "レイヤー", "level": 2, "qtype": "fill", "question": "import tensorflow as tf\nmodel = tf.keras.Sequential([\n    tf.keras.Input(shape=(4,)),\n    tf.keras.layers.____(3, activation='softmax'),\n])", "answer": "Dense", "explanation": "Dense は全結合層。第 1 引数はユニット (出力) 数。"},
+  {"category": "tensorflow", "topic": "モデル構築", "level": 3, "qtype": "output", "question": "import tensorflow as tf\nmodel = tf.keras.Sequential([\n    tf.keras.Input(shape=(4,)),\n    tf.keras.layers.Dense(3),\n])\nprint(model.count_params())", "answer": "15", "explanation": "重み 4×3=12 + バイアス 3 = 15。"}
+]

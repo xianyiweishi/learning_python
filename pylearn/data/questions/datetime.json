@@ -1,0 +1,9 @@
+[
+  {"category": "datetime", "topic": "日付と書式", "level": 1, "qtype": "output", "question": "from datetime import datetime\nd = datetime(2026, 1, 5, 9, 3)\nprint(d.strftime('%Y/%m/%d %H:%M'))", "answer": "2026/01/05 09:03", "explanation": "strftime で日時 → 文字列。%m %d %H %M はゼロ埋め 2 桁。"},
+  {"category": "datetime", "topic": "日付と書式", "level": 1, "qtype": "output", "question": "from datetime import date\nprint(date(2026, 12, 17).weekday())", "answer": "3", "explanation": "weekday() は月曜 0 〜 日曜 6。2026-12-17 は木曜なので 3。isoweekday() は月曜 1。"},
+  {"category": "datetime", "topic": "日付と書式", "level": 2, "qtype": "fill", "question": "from datetime import datetime\nd = datetime.____('2026-12-17', '%Y-%m-%d')  # 文字列 → datetime", "answer": "strptime", "explanation": "strptime は parse (文字列 → 日時)、strftime は format (日時 → 文字列)。"},
+  {"category": "datetime", "topic": "日付と書式", "level": 2, "qtype": "output", "question": "from datetime import datetime\nprint(datetime(2026, 12, 17, 8, 0).isoformat())", "answer": "2026-12-17T08:00:00", "explanation": "ISO 8601 形式。逆は datetime.fromisoformat。"},
+  {"category": "datetime", "topic": "計算", "level": 2, "qtype": "output", "question": "from datetime import date, timedelta\nprint(date(2026, 12, 30) + timedelta(days=3))", "answer": "2027-01-02", "explanation": "timedelta で日時の加減算。年・月またぎも自動で処理される。"},
+  {"category": "datetime", "topic": "計算", "level": 2, "qtype": "output", "question": "from datetime import date\nprint((date(2027, 1, 1) - date(2026, 12, 17)).days)", "answer": "15", "explanation": "日付どうしの引き算は timedelta になる。"},
+  {"category": "datetime", "topic": "タイムゾーン", "level": 3, "qtype": "term", "question": "naive な datetime と aware な datetime の違いは？", "answer": "aware はタイムゾーン情報（tzinfo）を持ち、naive は持たない", "explanation": "両者は比較や引き算ができない (TypeError)。"}
+]

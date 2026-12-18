@@ -1,0 +1,8 @@
+[
+  {"category": "functools", "topic": "キャッシュ", "level": 2, "qtype": "fill", "question": "import functools\n@functools.____(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint(fib(30))", "answer": "lru_cache", "explanation": "同じ引数の結果を覚えて再計算しない (メモ化)。Python 3.9 以降は @cache も可。"},
+  {"category": "functools", "topic": "キャッシュ", "level": 3, "qtype": "term", "question": "lru_cache を付けた関数にリストを引数で渡すとどうなる？", "answer": "TypeError になる（引数はハッシュ可能でなければならない）", "explanation": "キャッシュのキーに引数を使うため。タプルに変換して渡す。"},
+  {"category": "functools", "topic": "部分適用", "level": 2, "qtype": "output", "question": "from functools import partial\ndef power(base, exp):\n    return base ** exp\nsquare = partial(power, exp=2)\nprint(square(5))", "answer": "25", "explanation": "partial は一部の引数を固定した新しい関数を作る。"},
+  {"category": "functools", "topic": "畳み込み", "level": 2, "qtype": "output", "question": "from functools import reduce\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))", "answer": "24", "explanation": "左から順に 2 つずつ畳み込む: ((1*2)*3)*4。"},
+  {"category": "functools", "topic": "デコレータ", "level": 3, "qtype": "output", "question": "from functools import wraps\ndef deco(f):\n    @wraps(f)\n    def w(*a):\n        return f(*a)\n    return w\n@deco\ndef hello():\n    pass\nprint(hello.__name__)", "answer": "hello", "explanation": "wraps を付けないと __name__ は 'w' になる。"},
+  {"category": "functools", "topic": "デコレータ", "level": 3, "qtype": "term", "question": "functools.wraps は何のために使う？", "answer": "デコレータで包んだ関数の名前や docstring を、元の関数のものに保つため", "explanation": ""}
+]

@@ -1,0 +1,9 @@
+[
+  {"category": "math", "topic": "丸め", "level": 1, "qtype": "output", "question": "import math\nprint(math.floor(-2.5), math.ceil(-2.5))", "answer": "-3 -2", "explanation": "floor は小さい方、ceil は大きい方の整数へ。負の数に注意。"},
+  {"category": "math", "topic": "丸め", "level": 2, "qtype": "output", "question": "print(round(2.5), round(3.5))", "answer": "2 4", "explanation": "round は偶数への丸め (銀行丸め)。.5 は近い偶数になる。"},
+  {"category": "math", "topic": "丸め", "level": 2, "qtype": "output", "question": "import math\nprint(math.isclose(0.1 + 0.2, 0.3), 0.1 + 0.2 == 0.3)", "answer": "True False", "explanation": "浮動小数点の誤差があるので、== でなく isclose で比べる。"},
+  {"category": "math", "topic": "整数", "level": 1, "qtype": "output", "question": "import math\nprint(math.sqrt(16), math.isqrt(17))", "answer": "4.0 4", "explanation": "sqrt は float を返す。isqrt は整数の平方根 (切り捨て)。"},
+  {"category": "math", "topic": "整数", "level": 2, "qtype": "output", "question": "import math\nprint(math.gcd(12, 18), math.lcm(4, 6))", "answer": "6 12", "explanation": "最大公約数と最小公倍数 (lcm は 3.9 以降)。"},
+  {"category": "math", "topic": "整数", "level": 2, "qtype": "output", "question": "import math\nprint(math.comb(5, 2), math.factorial(4))", "answer": "10 24", "explanation": "comb は組み合わせの数 5C2、factorial は階乗。"},
+  {"category": "math", "topic": "対数", "level": 3, "qtype": "output", "question": "import math\nprint(math.log2(8), math.log10(1000))", "answer": "3.0 3.0", "explanation": "math.log(x, base) より log2 / log10 の方が誤差が出にくい。"}
+]

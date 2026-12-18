@@ -1,0 +1,8 @@
+[
+  {"category": "argparse", "topic": "引数の定義", "level": 1, "qtype": "output", "question": "import argparse\np = argparse.ArgumentParser()\np.add_argument('name')\nprint(p.parse_args(['taro']).name)", "answer": "taro", "explanation": "- の付かない名前は位置引数 (必須)。parse_args に省略するとコマンドラインを読む。"},
+  {"category": "argparse", "topic": "引数の定義", "level": 2, "qtype": "output", "question": "import argparse\np = argparse.ArgumentParser()\np.add_argument('--n', type=int, default=1)\na = p.parse_args(['--n', '3'])\nprint(a.n * 2)", "answer": "6", "explanation": "type=int で数値に変換される。指定しないと文字列のまま。"},
+  {"category": "argparse", "topic": "引数の定義", "level": 2, "qtype": "fill", "question": "import argparse\np = argparse.ArgumentParser()\np.add_argument('--verbose', action='____')  # 指定されたら True\nprint(p.parse_args(['--verbose']).verbose)", "answer": "store_true", "explanation": "値を取らないフラグ。指定しなければ False。"},
+  {"category": "argparse", "topic": "引数の定義", "level": 2, "qtype": "output", "question": "import argparse\np = argparse.ArgumentParser()\np.add_argument('files', nargs='+')\nprint(p.parse_args(['a', 'b']).files)", "answer": "['a', 'b']", "explanation": "nargs='+' は 1 個以上、'*' は 0 個以上をリストで受け取る。"},
+  {"category": "argparse", "topic": "引数の定義", "level": 2, "qtype": "output", "question": "import argparse\np = argparse.ArgumentParser()\np.add_argument('--max-count', type=int)\nprint(p.parse_args(['--max-count', '5']).max_count)", "answer": "5", "explanation": "属性名は - が _ に置き換わる。"},
+  {"category": "argparse", "topic": "引数の定義", "level": 3, "qtype": "term", "question": "add_argument の choices 引数は何をする？", "answer": "受け付ける値を限定する（範囲外ならエラーで終了）", "explanation": "例: choices=['dev', 'prod']"}
+]

@@ -4,6 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 # tensorflow の INFO / WARNING ログを抑える
 ENV TF_CPP_MIN_LOG_LEVEL=2
+# matplotlib は画面なしで使う (画像ファイルへの保存のみ)
+ENV MPLBACKEND=Agg
 
 WORKDIR /app
 

@@ -3,7 +3,8 @@
 形式: 問題オブジェクトの配列 (1 件ならオブジェクト単体でも可)
 [
   {
-    "category": "basic|numpy|pandas|tensorflow",
+    "category": "pathlib",           # ライブラリのキー (libraries.py 参照)
+    "topic": "パス操作",              # ライブラリ内の分類 (省略可だが付ける)
     "level": 1,                      # 1=初級 2=中級 3=上級 (省略時 1)
     "qtype": "output|fill|term",
     "question": "print(1 + 2)",
@@ -15,13 +16,14 @@
 source は --source で指定 (既定 claude)。
 """
 import json
+import re
 import sys
 
 from django.core.management.base import BaseCommand, CommandError
 
+from pylearn.libraries import NAME
 from pylearn.models import Question
 
-CATEGORIES = {c for c, _ in Question.CATEGORY_CHOICES}
 QTYPES = {q for q, _ in Question.QTYPE_CHOICES}
 
 
@@ -30,12 +32,14 @@ def register(items, source, update, log):
     for i, it in enumerate(items, 1):
         cat, qtype = it.get('category'), it.get('qtype')
         q, a = (it.get('question') or '').strip('\n'), (it.get('answer') or '').strip()
-        if cat not in CATEGORIES or qtype not in QTYPES or not q or not a:
+        if not re.fullmatch(r'[a-z0-9_]+', cat or '') or qtype not in QTYPES or not q or not a:
             raise CommandError(f'{i} 件目の形式が不正です: {it}')
         level = int(it.get('level', 1))
         if level not in (1, 2, 3):
             raise CommandError(f'{i} 件目の level は 1〜3: {level}')
-        fields = dict(level=level, qtype=qtype, answer=a,
+        if cat not in NAME:
+            log(f'注意: {cat} は libraries.py にないカテゴリです (表示名はキーのまま)')
+        fields = dict(level=level, qtype=qtype, answer=a, topic=it.get('topic', ''),
                       explanation=it.get('explanation', ''), source=source)
         obj = Question.objects.filter(category=cat, question=q).first()
         if obj is None:

@@ -1,0 +1,9 @@
+[
+  {"category": "typing", "topic": "基本", "level": 1, "qtype": "term", "question": "型ヒントは実行時にチェックされる？", "answer": "されない（mypy などの静的チェッカーで検査する）", "explanation": ""},
+  {"category": "typing", "topic": "基本", "level": 2, "qtype": "output", "question": "def f(x: int) -> int:\n    return x * 2\nprint(f('ab'))", "answer": "abab", "explanation": "型ヒントと違う型を渡してもエラーにならず、そのまま動く。"},
+  {"category": "typing", "topic": "基本", "level": 3, "qtype": "output", "question": "def f(x: int, y: str = 'a') -> bool:\n    return True\nprint(f.__annotations__['return'])", "answer": "<class 'bool'>", "explanation": "型ヒントは __annotations__ に辞書で保存される。"},
+  {"category": "typing", "topic": "Optional・Union", "level": 2, "qtype": "fill", "question": "from typing import ____\ndef find(name: str) -> ____[int]:  # int か None を返す\n    return None\nprint(find('a'))", "answer": "Optional", "explanation": "Optional[int] は int | None と同じ。"},
+  {"category": "typing", "topic": "Optional・Union", "level": 2, "qtype": "term", "question": "型ヒント int | str の | は何を表す？", "answer": "どちらかの型（Union）", "explanation": "Python 3.10 以降の書き方。以前は Union[int, str]。"},
+  {"category": "typing", "topic": "コレクション", "level": 2, "qtype": "term", "question": "list[int] と書けるのは Python のいくつから？", "answer": "3.9", "explanation": "それ以前は from typing import List で List[int]。"},
+  {"category": "typing", "topic": "コレクション", "level": 3, "qtype": "term", "question": "TypedDict は何を定義する？", "answer": "辞書のキーごとの値の型", "explanation": "JSON のような辞書に型を付けたいときに使う。"}
+]

@@ -1,0 +1,12 @@
+[
+  {"category": "matplotlib", "topic": "図と軸", "level": 1, "qtype": "fill", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.____()  # 図と軸を 1 つずつ作る", "answer": "subplots", "explanation": "fig は図全体、ax はグラフ 1 枚 (Axes)。この ax に描く書き方が推奨。"},
+  {"category": "matplotlib", "topic": "図と軸", "level": 1, "qtype": "output", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots(2, 3)\nprint(ax.shape)", "answer": "(2, 3)", "explanation": "複数作ると ax は numpy 配列になる。ax[0, 1] のように指定。"},
+  {"category": "matplotlib", "topic": "図と軸", "level": 2, "qtype": "output", "question": "import matplotlib.pyplot as plt\nfig = plt.figure(figsize=(8, 4))\nprint(fig.get_size_inches())", "answer": "[8. 4.]", "explanation": "figsize は (幅, 高さ) でインチ単位。"},
+  {"category": "matplotlib", "topic": "描画", "level": 1, "qtype": "term", "question": "棒グラフ・散布図・ヒストグラムを描く Axes のメソッドは？", "answer": "bar / scatter / hist", "explanation": "折れ線は plot。"},
+  {"category": "matplotlib", "topic": "描画", "level": 2, "qtype": "output", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [3, 4])\nax.plot([1, 2], [5, 6])\nprint(len(ax.lines))", "answer": "2", "explanation": "plot を呼ぶたびに線 (Line2D) が ax.lines に追加される。"},
+  {"category": "matplotlib", "topic": "ラベル・凡例", "level": 1, "qtype": "fill", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.____('時間')  # x 軸のラベル", "answer": "set_xlabel", "explanation": "y 軸は set_ylabel、タイトルは set_title。plt を使う書き方なら plt.xlabel。"},
+  {"category": "matplotlib", "topic": "ラベル・凡例", "level": 2, "qtype": "output", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.set_title('売上')\nprint(ax.get_title())", "answer": "売上", "explanation": "set_xxx で設定、get_xxx で取得。"},
+  {"category": "matplotlib", "topic": "ラベル・凡例", "level": 2, "qtype": "term", "question": "ax.legend() で凡例に出る名前はどこで指定する？", "answer": "plot などの label 引数", "explanation": "例: ax.plot(x, y, label='売上')"},
+  {"category": "matplotlib", "topic": "軸の範囲", "level": 2, "qtype": "output", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.set_xlim(0, 10)\nlo, hi = ax.get_xlim()\nprint(lo, hi)", "answer": "0.0 10.0", "explanation": "get_xlim は (最小, 最大) のタプルを返す。"},
+  {"category": "matplotlib", "topic": "保存", "level": 2, "qtype": "fill", "question": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nfig.____('out.png', dpi=150)  # 画像ファイルに保存", "answer": "savefig", "explanation": "拡張子で形式が決まる (png / pdf / svg)。"}
+]

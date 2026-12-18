@@ -1,0 +1,9 @@
+[
+  {"category": "json", "topic": "変換", "level": 1, "qtype": "output", "question": "import json\nprint(json.dumps({'a': 1, 'b': True, 'c': None}))", "answer": "{\"a\": 1, \"b\": true, \"c\": null}", "explanation": "True → true、None → null。文字列は必ず二重引用符。"},
+  {"category": "json", "topic": "変換", "level": 1, "qtype": "output", "question": "import json\nd = json.loads('{\"x\": [1, 2]}')\nprint(d['x'][1])", "answer": "2", "explanation": "loads は JSON 文字列 → Python オブジェクト。"},
+  {"category": "json", "topic": "変換", "level": 2, "qtype": "output", "question": "import json\nprint(json.loads(json.dumps((1, 2))))", "answer": "[1, 2]", "explanation": "JSON にタプルはないので、戻すとリストになる。"},
+  {"category": "json", "topic": "変換", "level": 3, "qtype": "output", "question": "import json\nprint(json.loads(json.dumps({1: 'a'})))", "answer": "{'1': 'a'}", "explanation": "JSON のキーは文字列だけなので、数値キーは文字列になる。"},
+  {"category": "json", "topic": "出力の形", "level": 2, "qtype": "output", "question": "import json\nprint(json.dumps({'name': '太郎'}, ensure_ascii=False))", "answer": "{\"name\": \"太郎\"}", "explanation": "既定 (ensure_ascii=True) だと \\u592a\\u90ce のようにエスケープされる。"},
+  {"category": "json", "topic": "出力の形", "level": 2, "qtype": "fill", "question": "import json\nprint(json.dumps({'a': 1}, ____=2))  # 字下げして見やすく出力", "answer": "indent", "explanation": "indent で改行・字下げ。sort_keys=True でキー順に並ぶ。"},
+  {"category": "json", "topic": "ファイル", "level": 2, "qtype": "term", "question": "json.dump と json.dumps の違いは？", "answer": "dump はファイルに書き込み、dumps は文字列を返す", "explanation": "読み込みも同じく load (ファイル) / loads (文字列)。"}
+]

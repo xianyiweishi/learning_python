@@ -1,0 +1,8 @@
+[
+  {"category": "dataclasses", "topic": "基本", "level": 1, "qtype": "output", "question": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x: int\n    y: int = 0\nprint(P(1))", "answer": "P(x=1, y=0)", "explanation": "__init__ と __repr__ が自動で作られる。"},
+  {"category": "dataclasses", "topic": "基本", "level": 2, "qtype": "output", "question": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x: int\n    y: int = 0\nprint(P(1, 2) == P(1, 2))", "answer": "True", "explanation": "__eq__ も自動で作られ、フィールドの値で比較される。"},
+  {"category": "dataclasses", "topic": "基本", "level": 2, "qtype": "output", "question": "from dataclasses import dataclass, asdict\n@dataclass\nclass P:\n    x: int\n    y: int\nprint(asdict(P(1, 2)))", "answer": "{'x': 1, 'y': 2}", "explanation": "asdict で辞書に変換 (JSON 化の前段に便利)。"},
+  {"category": "dataclasses", "topic": "オプション", "level": 2, "qtype": "output", "question": "from dataclasses import dataclass, FrozenInstanceError\n@dataclass(frozen=True)\nclass P:\n    x: int\np = P(1)\ntry:\n    p.x = 2\nexcept FrozenInstanceError:\n    print('error')", "answer": "error", "explanation": "frozen=True で変更不可になり、ハッシュ可能 (辞書のキーにできる)。"},
+  {"category": "dataclasses", "topic": "オプション", "level": 3, "qtype": "fill", "question": "from dataclasses import dataclass, field\n@dataclass\nclass Bag:\n    items: list = field(____=list)\nprint(Bag().items)", "answer": "default_factory", "explanation": "items: list = [] は ValueError。可変の既定値は default_factory で毎回新しく作る。"},
+  {"category": "dataclasses", "topic": "オプション", "level": 3, "qtype": "term", "question": "dataclass の __post_init__ は何に使う？", "answer": "__init__ の後に自動で呼ばれ、値の検証や別のフィールドの計算に使う", "explanation": ""}
+]

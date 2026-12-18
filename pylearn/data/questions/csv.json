@@ -1,0 +1,8 @@
+[
+  {"category": "csv", "topic": "読み込み", "level": 1, "qtype": "output", "question": "import csv, io\nf = io.StringIO('a,b\\n1,2\\n')\nprint(list(csv.reader(f)))", "answer": "[['a', 'b'], ['1', '2']]", "explanation": "reader は 1 行ずつ文字列のリストを返す。io.StringIO は文字列をファイルのように扱う。"},
+  {"category": "csv", "topic": "読み込み", "level": 2, "qtype": "output", "question": "import csv, io\nf = io.StringIO('name,age\\nTaro,20\\n')\nfor row in csv.DictReader(f):\n    print(row['age'])", "answer": "20", "explanation": "DictReader は 1 行目を見出しにして、各行を辞書で返す。"},
+  {"category": "csv", "topic": "読み込み", "level": 2, "qtype": "output", "question": "import csv, io\nf = io.StringIO('x,\"a,b\"\\n')\nprint(next(csv.reader(f))[1])", "answer": "a,b", "explanation": "二重引用符で囲まれた中のカンマは区切りにならない。split(',') との違い。"},
+  {"category": "csv", "topic": "読み込み", "level": 2, "qtype": "term", "question": "csv.reader で読んだ数値の型は？", "answer": "すべて文字列（str）", "explanation": "必要なら int() や float() で変換する。"},
+  {"category": "csv", "topic": "書き込み", "level": 2, "qtype": "fill", "question": "import csv, sys\nw = csv.____(sys.stdout)\nw.writerow(['a', 'b'])", "answer": "writer", "explanation": "辞書で書くなら DictWriter (writeheader で見出し行)。"},
+  {"category": "csv", "topic": "書き込み", "level": 3, "qtype": "term", "question": "CSV を書くファイルを open するとき newline='' を指定する理由は？", "answer": "指定しないと改行が二重になり、空行が入ることがあるため（csv モジュールが改行を自分で扱う）", "explanation": "特に Windows で起きる。"}
+]

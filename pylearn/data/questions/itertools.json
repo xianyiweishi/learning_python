@@ -1,0 +1,10 @@
+[
+  {"category": "itertools", "topic": "組み合わせ", "level": 1, "qtype": "output", "question": "from itertools import combinations\nprint(len(list(combinations('abcd', 2))))", "answer": "6", "explanation": "順序を区別しない組み合わせ: 4C2 = 6。"},
+  {"category": "itertools", "topic": "組み合わせ", "level": 2, "qtype": "output", "question": "from itertools import permutations\nprint(len(list(permutations('abc', 2))))", "answer": "6", "explanation": "順序を区別する順列: 3P2 = 6。"},
+  {"category": "itertools", "topic": "組み合わせ", "level": 2, "qtype": "output", "question": "from itertools import product\nprint(list(product([0, 1], repeat=2)))", "answer": "[(0, 0), (0, 1), (1, 0), (1, 1)]", "explanation": "直積。多重ループを 1 つにまとめられる。"},
+  {"category": "itertools", "topic": "連結・切り出し", "level": 1, "qtype": "output", "question": "from itertools import chain\nprint(list(chain([1, 2], [3], [4, 5])))", "answer": "[1, 2, 3, 4, 5]", "explanation": "複数のイテラブルを順につなぐ。"},
+  {"category": "itertools", "topic": "連結・切り出し", "level": 2, "qtype": "output", "question": "from itertools import count, islice\nprint(list(islice(count(10, 5), 3)))", "answer": "[10, 15, 20]", "explanation": "count は無限に数え続ける。islice で先頭から切り出す。"},
+  {"category": "itertools", "topic": "グループ化・集計", "level": 2, "qtype": "output", "question": "from itertools import accumulate\nprint(list(accumulate([1, 2, 3, 4])))", "answer": "[1, 3, 6, 10]", "explanation": "累積和。func 引数で累積積なども可能。"},
+  {"category": "itertools", "topic": "グループ化・集計", "level": 3, "qtype": "output", "question": "from itertools import groupby\nprint([(k, len(list(g))) for k, g in groupby('aaabbc')])", "answer": "[('a', 3), ('b', 2), ('c', 1)]", "explanation": "連続する同じ値をまとめる。"},
+  {"category": "itertools", "topic": "グループ化・集計", "level": 3, "qtype": "term", "question": "groupby を使うときの注意点は？", "answer": "連続する同じキーしかまとめないので、先にキーでソートしておく必要がある", "explanation": ""}
+]
